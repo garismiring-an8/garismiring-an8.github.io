@@ -32,8 +32,23 @@
         'Studio takarir <code>.ass</code> berbasis web yang menggabungkan transkripsi audio Whisper, penyelarasan gelombang suara interaktif, dan perenderan kanvas <code>jassub</code> langsung di peramban.',
       'products.githubLink': 'Lihat di GitHub →',
       'products.p3.label': 'Buka AegCanvas →',
+      'products.p4.tag': '04 · Aegisub Auto-Typeset',
+      'products.p4.title': 'Takarir AI: Auto-Typeset',
+      'products.p4.desc':
+        'OCR papan/sign multimodal + terjemahan langsung di Aegisub, perspektif 3D deterministik (<code>Perspective.py</code>), pencocokan gradien 5-stop presisi piksel via <code>ffmpeg</code>, serta unduhan otomatis Google Fonts dan deteksi keluarga TTF.',
       'products.zoomHint': 'Klik untuk perbesar',
       'lightbox.close': 'Tutup',
+      'typeset.eyebrow': 'Auto-Typeset Visual Showcase',
+      'typeset.title': 'Dari Sumber ke \\clip hingga Hasil Typeset',
+      'typeset.desc':
+        'Tandai area dengan <code>\\clip</code> di Aegisub—<code>Takarir AI: Auto-Typeset</code> mendeteksi perspektif 3D, menutupi teks asli dengan gradien presisi, memilih font yang serasi, dan merender ulang secara otomatis.',
+      'typeset.toolbarLabel': 'Alur Kerja: Sumber → Klip \\clip → Hasil Auto-Typeset',
+      'typeset.tabBrochure': 'Brosur Cetak',
+      'typeset.tabEssay': 'Esai Tulisan Tangan',
+      'typeset.step1': '1. Sumber',
+      'typeset.step2': '2. Klip <code>\\clip</code>',
+      'typeset.step2Plain': '2. Klip \\clip',
+      'typeset.step3': '3. Hasil Auto-Typeset',
       'features.eyebrow': 'Mengapa GarisMiring-an8',
       'features.title': 'Dirancang untuk kasus nyata fansub & pelokalan',
       'features.desc':
@@ -93,8 +108,23 @@
         'Web-based <code>.ass</code> subtitle studio combining Whisper audio transcription, interactive waveform timing, and live <code>jassub</code> canvas rendering directly in the browser.',
       'products.githubLink': 'View on GitHub →',
       'products.p3.label': 'Open AegCanvas →',
+      'products.p4.tag': '04 · Aegisub Auto-Typeset',
+      'products.p4.title': 'Takarir AI: Auto-Typeset',
+      'products.p4.desc':
+        'Multimodal sign OCR + translation right inside Aegisub, deterministic 3D perspective (<code>Perspective.py</code>), pixel-exact <code>ffmpeg</code> 5-stop gradient mask matching, plus automatic Google Fonts download and TTF family detection.',
       'products.zoomHint': 'Click to enlarge',
       'lightbox.close': 'Close',
+      'typeset.eyebrow': 'Auto-Typeset Visual Showcase',
+      'typeset.title': 'From Source to \\clip to Final Typeset',
+      'typeset.desc':
+        'Mark any region with <code>\\clip</code> in Aegisub—<code>Takarir AI: Auto-Typeset</code> solves 3D perspective, masks original text with pixel-accurate gradients, picks matching fonts, and re-renders automatically.',
+      'typeset.toolbarLabel': 'Workflow: Source → Clipped \\clip → Auto-Typeset Result',
+      'typeset.tabBrochure': 'Printed Brochure',
+      'typeset.tabEssay': 'Handwritten Essay',
+      'typeset.step1': '1. Source',
+      'typeset.step2': '2. Clipped <code>\\clip</code>',
+      'typeset.step2Plain': '2. Clipped \\clip',
+      'typeset.step3': '3. Auto-Typeset Result',
       'features.eyebrow': 'Why GarisMiring-an8',
       'features.title': 'Designed around real fansub & localization edge cases',
       'features.desc':
@@ -506,8 +536,57 @@ Dialogue: 0,0:01:18.18,0:01:20.23,Roboto Medium,,0,0,0,,Dia ternyata lebih tidak
     });
   }
 
+  function setupTypesetShowcase() {
+    const SETS = {
+      brochure: [
+        './assets/takarir-typeset-brochure-source.jpg',
+        './assets/takarir-typeset-brochure-clip.jpg',
+        './assets/takarir-typeset-brochure-result.jpg',
+      ],
+      essay: [
+        './assets/takarir-typeset-essay-source.jpg',
+        './assets/takarir-typeset-essay-clip.jpg',
+        './assets/takarir-typeset-essay-result.jpg',
+      ],
+    };
+
+    const buttons = document.querySelectorAll('[data-typeset-tab]');
+    const stepBtns = [
+      document.getElementById('typesetBtn1'),
+      document.getElementById('typesetBtn2'),
+      document.getElementById('typesetBtn3'),
+    ];
+    const stepImgs = [
+      document.getElementById('typesetImg1'),
+      document.getElementById('typesetImg2'),
+      document.getElementById('typesetImg3'),
+    ];
+
+    if (!buttons.length) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-typeset-tab');
+        const paths = SETS[key] || SETS.brochure;
+
+        buttons.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        paths.forEach((src, idx) => {
+          if (stepBtns[idx]) stepBtns[idx].setAttribute('data-lightbox-src', src);
+          if (stepImgs[idx]) stepImgs[idx].src = src;
+        });
+      });
+    });
+  }
+
   setupHeroTabs();
   setupDemoSection();
+  setupTypesetShowcase();
   setupLanguageToggle();
   setupMobileMenu();
   setupRevealAnimations();

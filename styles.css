@@ -581,7 +581,7 @@ img {
 /* Products */
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -832,6 +832,29 @@ img {
   font-size: 0.92rem;
 }
 
+/* Auto-Typeset Visual Showcase */
+.typeset-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px;
+}
+
+.typeset-step {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.typeset-step-head {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
 /* Demo Showcase */
 .demo-shell {
   background: var(--surface);
@@ -963,6 +986,7 @@ img {
 @media (max-width: 960px) {
   .hero-grid,
   .products-grid,
+  .typeset-strip,
   .demo-panels {
     grid-template-columns: 1fr;
   }

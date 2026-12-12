@@ -178,6 +178,26 @@
               <span class="status-pill">jassub + Whisper</span>
             </div>
           </article>
+
+          <article class="card reveal">
+            <span class="card-tag" data-i18n="products.p4.tag">04 · Aegisub Auto-Typeset</span>
+            <button type="button" class="card-shot" data-lightbox-src="./assets/takarir-typeset-brochure-result.jpg" data-lightbox-title-key="products.p4.title">
+              <img src="./assets/takarir-typeset-brochure-result.jpg" alt="Takarir AI: Auto-Typeset" loading="lazy" />
+              <span class="card-shot-hint" data-i18n="products.zoomHint">Klik untuk perbesar</span>
+            </button>
+            <h3 data-i18n="products.p4.title">Takarir AI: Auto-Typeset</h3>
+            <p data-i18n-html="products.p4.desc">
+              OCR papan/sign multimodal + terjemahan langsung di Aegisub, perspektif 3D deterministik
+              (<code>Perspective.py</code>), pencocokan gradien 5-stop presisi piksel via <code>ffmpeg</code>,
+              serta unduhan otomatis Google Fonts dan deteksi keluarga TTF.
+            </p>
+            <div class="card-footer">
+              <a href="https://github.com/Pcpkomputer/takarir-typeset" target="_blank" rel="noopener noreferrer" class="card-link" data-i18n="products.githubLink">
+                Lihat di GitHub &rarr;
+              </a>
+              <span class="status-pill">Auto4 + Python</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -226,6 +246,57 @@
               perangkatmu dari awal hingga ekspor <code>.id.ass</code>.
             </p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="typeset-showcase" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="typeset.eyebrow">Auto-Typeset Visual Showcase</div>
+          <h2 class="section-title" data-i18n="typeset.title">Dari Sumber ke \clip hingga Hasil Typeset</h2>
+          <p class="section-desc" data-i18n-html="typeset.desc">
+            Tandai area dengan <code>\clip</code> di Aegisub—<code>Takarir AI: Auto-Typeset</code> mendeteksi perspektif 3D,
+            menutupi teks asli dengan gradien presisi, memilih font yang serasi, dan merender ulang secara otomatis.
+          </p>
+        </div>
+
+        <div class="demo-shell reveal">
+          <div class="demo-toolbar">
+            <span class="demo-title" data-i18n="typeset.toolbarLabel">Alur Kerja: Sumber &rarr; Klip \clip &rarr; Hasil Auto-Typeset</span>
+            <div class="demo-actions">
+              <div class="tab-group" role="tablist" aria-label="Pilih contoh Auto-Typeset">
+                <button type="button" class="tab-btn active" data-typeset-tab="brochure" role="tab" aria-selected="true" data-i18n="typeset.tabBrochure">Brosur Cetak</button>
+                <button type="button" class="tab-btn" data-typeset-tab="essay" role="tab" aria-selected="false" data-i18n="typeset.tabEssay">Esai Tulisan Tangan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="typeset-strip">
+            <figure class="typeset-step">
+              <div class="typeset-step-head" data-i18n="typeset.step1">1. Sumber</div>
+              <button type="button" id="typesetBtn1" class="card-shot" data-lightbox-src="./assets/takarir-typeset-brochure-source.jpg" data-lightbox-title-key="typeset.step1">
+                <img id="typesetImg1" src="./assets/takarir-typeset-brochure-source.jpg" alt="1. Sumber" loading="lazy" />
+                <span class="card-shot-hint" data-i18n="products.zoomHint">Klik untuk perbesar</span>
+              </button>
+            </figure>
+
+            <figure class="typeset-step">
+              <div class="typeset-step-head" data-i18n-html="typeset.step2">2. Klip <code>\clip</code></div>
+              <button type="button" id="typesetBtn2" class="card-shot" data-lightbox-src="./assets/takarir-typeset-brochure-clip.jpg" data-lightbox-title-key="typeset.step2Plain">
+                <img id="typesetImg2" src="./assets/takarir-typeset-brochure-clip.jpg" alt="2. Klip \clip" loading="lazy" />
+                <span class="card-shot-hint" data-i18n="products.zoomHint">Klik untuk perbesar</span>
+              </button>
+            </figure>
+
+            <figure class="typeset-step">
+              <div class="typeset-step-head" data-i18n="typeset.step3">3. Hasil Auto-Typeset</div>
+              <button type="button" id="typesetBtn3" class="card-shot" data-lightbox-src="./assets/takarir-typeset-brochure-result.jpg" data-lightbox-title-key="typeset.step3">
+                <img id="typesetImg3" src="./assets/takarir-typeset-brochure-result.jpg" alt="3. Hasil Auto-Typeset" loading="lazy" />
+                <span class="card-shot-hint" data-i18n="products.zoomHint">Klik untuk perbesar</span>
+              </button>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -284,6 +355,7 @@
       <div class="footer-links">
         <a href="https://github.com/Pcpkomputer/takarir-ai" target="_blank" rel="noopener noreferrer">takarir-ai</a>
         <a href="https://github.com/Pcpkomputer/takarir-ai.lua" target="_blank" rel="noopener noreferrer">takarir-ai.lua</a>
+        <a href="https://github.com/Pcpkomputer/takarir-typeset" target="_blank" rel="noopener noreferrer">takarir-typeset</a>
         <a href="#products" data-i18n="nav.products">Produk</a>
         <a href="#demo" data-i18n="nav.demo">Demo</a>
       </div>
