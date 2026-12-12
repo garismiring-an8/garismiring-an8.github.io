@@ -32,7 +32,7 @@
         'Studio takarir <code>.ass</code> berbasis web yang menggabungkan transkripsi audio Whisper, penyelarasan gelombang suara interaktif, dan perenderan kanvas <code>jassub</code> langsung di peramban.',
       'products.githubLink': 'Lihat di GitHub →',
       'products.p3.label': 'Buka AegCanvas →',
-      'products.p4.tag': 'Aegisub Auto-Typeset',
+      'products.p4.tag': 'Aegisub Typeset Otomatis',
       'products.p4.title': 'Takarir AI: Auto-Typeset',
       'products.p4.desc':
         'OCR papan/sign multimodal + terjemahan langsung di Aegisub, perspektif 3D deterministik (<code>Perspective.py</code>), pencocokan gradien 5-stop presisi piksel via <code>ffmpeg</code>, serta unduhan otomatis Google Fonts dan deteksi keluarga TTF.',
