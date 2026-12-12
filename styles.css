@@ -629,6 +629,12 @@ img {
   transition: transform 0.28s ease;
 }
 
+.card-shot-dialog img {
+  object-fit: contain;
+  object-position: center;
+  padding: 8px;
+}
+
 .card-shot:hover img {
   transform: scale(1.03);
 }
