@@ -1,61 +1,306 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="id">
 <head>
-    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/garismiring-an8/garismiring-an8.github.io/master/an8.png"/>
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/garismiring-an8/garismiring-an8.github.io/master/an8.png"/>
-    <title>{\an8}</title>
-    <style>
-        body {
-            margin: 0;
-        }
-
-        canvas {
-            display: block;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GarisMiring-an8 — Rangkaian Alat Takarir &amp; Terjemahan .ass</title>
+  <meta name="description" content="GarisMiring-an8 membangun alat takarir .ass dan alur terjemahan bahasa Indonesia bertenaga AI untuk penerjemah anime, film, dan media." />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-
 <body>
-    <div style="display:flex;width:100%;height:100%;position:absolute;color:#f0db4f;justify-content:center;align-items:center">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand">
+        <img src="./assets/logo.png" alt="Logo GarisMiring-an8" class="brand-logo" />
+        <span>GarisMiring-an8</span>
+      </a>
 
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#products" data-i18n="nav.products">Produk</a>
+        <a href="#demo" data-i18n="nav.demo">Demo</a>
+        <a href="#features" data-i18n="nav.features">Fitur</a>
+      </nav>
 
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Pilih bahasa / Language toggle">
+          <button type="button" class="lang-btn active" data-lang-btn="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="#products" class="btn btn-primary btn-sm" data-i18n="nav.cta">Mulai Sekarang</a>
+        <button id="menuToggle" type="button" class="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false">&#9776;</button>
+      </div>
     </div>
-    <script type="module" src="https://threejs.org/build/three.module.js"></script>
-    <script>
-        var scene = new THREE.Scene();
-        var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
 
-        var renderer = new THREE.WebGLRenderer();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        document.body.appendChild(renderer.domElement);
+    <div id="mobileMenu" class="mobile-menu">
+      <a href="#products" data-i18n="nav.products">Produk</a>
+      <a href="#demo" data-i18n="nav.demo">Demo</a>
+      <a href="#features" data-i18n="nav.features">Fitur</a>
+      <div class="mobile-menu-footer">
+        <div class="lang-toggle" role="group" aria-label="Pilih bahasa / Language toggle">
+          <button type="button" class="lang-btn active" data-lang-btn="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="#products" class="btn btn-primary btn-sm" data-i18n="nav.cta">Mulai Sekarang</a>
+      </div>
+    </div>
+  </header>
 
+  <main>
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <svg viewBox="0 0 1440 680" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="heroAmbientGlow" cx="72%" cy="32%" r="55%">
+              <stop offset="0%" stop-color="#F3E04B" stop-opacity="0.16" />
+              <stop offset="55%" stop-color="#F3E04B" stop-opacity="0.04" />
+              <stop offset="100%" stop-color="#F3E04B" stop-opacity="0" />
+            </radialGradient>
+          </defs>
 
-        var geometry = new THREE.PlaneGeometry(6, 6, 32);
+          <rect width="1440" height="680" fill="url(#heroAmbientGlow)" />
 
-        var texture = new THREE.TextureLoader().load('https://raw.githubusercontent.com/garismiring-an8/garismiring-an8.github.io/master/an8.png');
+          <!-- Subtle horizontal subtitle-timeline accent lines -->
+          <line x1="0" y1="150" x2="1440" y2="150" class="bg-timeline-line" />
+          <line x1="0" y1="150" x2="1440" y2="150" class="bg-timeline-pulse" />
+          <line x1="0" y1="535" x2="1440" y2="535" class="bg-timeline-line" />
+          <line x1="0" y1="535" x2="1440" y2="535" class="bg-timeline-pulse" style="animation-delay: -4.5s;" />
 
+          <!-- Sweeping cubic Bezier curves with animated light pulses -->
+          <path d="M -80 510 C 260 470, 520 190, 920 220 C 1180 240, 1320 130, 1520 90" class="bg-curve-base" />
+          <path d="M -80 510 C 260 470, 520 190, 920 220 C 1180 240, 1320 130, 1520 90" class="bg-curve-pulse" />
 
-        var material = new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide });
-        var plane = new THREE.Mesh(geometry, material);
-        scene.add(plane);
+          <path d="M -60 220 C 310 110, 620 420, 1020 360 C 1250 325, 1380 450, 1520 410" class="bg-curve-base" />
+          <path d="M -60 220 C 310 110, 620 420, 1020 360 C 1250 325, 1380 450, 1520 410" class="bg-curve-pulse-slow" />
 
-        camera.position.z = 20;
+          <path d="M -40 610 C 380 560, 740 310, 1140 160 C 1310 95, 1410 110, 1520 60" class="bg-curve-base" />
+          <path d="M -40 610 C 380 560, 740 310, 1140 160 C 1310 95, 1410 110, 1520 60" class="bg-curve-pulse" style="animation-delay: -5.5s;" />
+        </svg>
+      </div>
 
-        var animate = function () {
-            requestAnimationFrame(animate);
+      <div class="container hero-grid hero-container">
+        <div>
+          <div class="hero-badge" data-i18n="hero.badge">{\an8} Rangkaian Takarir &amp; Terjemahan</div>
+          <h1 data-i18n-html="hero.headline">Terjemahkan Takarir <span class="highlight">.ass</span> ke Bahasa Indonesia Alami—Tanpa Merusak Tag.</h1>
+          <p class="hero-lead" data-i18n-html="hero.lead">
+            Dibuat khusus untuk fansubber anime, pelokal film, dan penerjemah media. Pertahankan setiap
+            <code>{\pos}</code>, <code>{\an8}</code>, gambar vektor, dan pemisah baris <code>\N</code>
+            saat menerjemahkan massal dengan langganan AI CLI milikmu sendiri.
+          </p>
+          <div class="hero-ctas">
+            <a href="#products" class="btn btn-primary" data-i18n="hero.ctaPrimary">Jelajahi Produk</a>
+            <a href="#demo" class="btn" data-i18n="hero.ctaSecondary">Lihat Demo Langsung</a>
+          </div>
+        </div>
 
-            plane.rotation.y += 0.03;
+        <div class="preview-card" aria-label="Pratinjau interaktif takarir ASS">
+          <div class="preview-card-header">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="tab-group" role="tablist" aria-label="Mode pratinjau hero">
+              <button type="button" class="tab-btn active" data-hero-tab="before" role="tab" aria-selected="true" data-i18n="tabs.before">Sebelum (EN)</button>
+              <button type="button" class="tab-btn" data-hero-tab="after" role="tab" aria-selected="false" data-i18n="tabs.after">Sesudah (ID)</button>
+              <button type="button" class="tab-btn" data-hero-tab="side" role="tab" aria-selected="false" data-i18n="tabs.side">Berdampingan</button>
+            </div>
+          </div>
+          <div id="heroPreviewBody" class="preview-card-body"></div>
+        </div>
+      </div>
+    </section>
 
-            renderer.render(scene, camera);
-        };
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="products.eyebrow">Rangkaian Produk</div>
+          <h2 class="section-title" data-i18n="products.title">Alat khusus untuk setiap tahap alur kerja .ass</h2>
+          <p class="section-desc" data-i18n="products.desc">Jalankan secara lokal tanpa ketergantungan cloud—baik lewat UI peramban, otomasi Aegisub, maupun studio takarir web.</p>
+        </div>
 
-        animate();
-    </script>
-     <script>
-        document.body.addEventListener('click', () => {
-            window.open("https://drive.google.com/open?id=17KuS4NimVIDxUoa6zsOlReEgS4Bn2znh", "_blank")
-        })
-    </script>
+        <div class="products-grid">
+          <article class="card reveal">
+            <span class="card-tag" data-i18n="products.p1.tag">Aplikasi Web · Node.js</span>
+            <button type="button" class="card-shot" data-lightbox-src="./assets/takarir-web.png" data-lightbox-title-key="products.p1.title">
+              <img src="./assets/takarir-web.png" alt="Takarir AI Web App" loading="lazy" />
+              <span class="card-shot-hint" data-i18n="products.zoomHint">Klik untuk perbesar</span>
+            </button>
+            <h3 data-i18n="products.p1.title">Takarir AI Web App</h3>
+            <p data-i18n-html="products.p1.desc">
+              Penerjemah batch <code>.ass</code> lokal berbasis Node.js dengan progres SSE langsung, filter gaya cerdas,
+              konteks lintas-batch 8 baris, catatan glosarium, dan penyuntingan baris langsung.
+            </p>
+            <div class="card-footer">
+              <a href="https://github.com/Pcpkomputer/takarir-ai" target="_blank" rel="noopener noreferrer" class="card-link" data-i18n="products.githubLink">
+                Lihat di GitHub &rarr;
+              </a>
+              <span class="status-pill">v1.0 · MIT</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-tag" data-i18n="products.p2.tag">Aegisub · Lua 5.1</span>
+            <button type="button" class="card-shot" data-lightbox-src="./assets/aegisub-plugin.png" data-lightbox-title-key="products.p2.title">
+              <img src="./assets/aegisub-plugin.png" alt="Takarir AI for Aegisub" loading="lazy" />
+              <span class="card-shot-hint" data-i18n="products.zoomHint">Klik untuk perbesar</span>
+            </button>
+            <h3 data-i18n="products.p2.title">Takarir AI for Aegisub</h3>
+            <p data-i18n-html="products.p2.desc">
+              Makro Automation 4 mandiri (<code>takarir-ai.lua</code>) yang menerjemahkan langsung di dalam
+              grid Aegisub memakai CLI <code>agy</code>, <code>claude</code>, <code>codex</code>,
+              <code>gemini</code>, atau Gemini API di macOS, Windows, dan Linux.
+            </p>
+            <div class="card-footer">
+              <a href="https://github.com/Pcpkomputer/takarir-ai.lua" target="_blank" rel="noopener noreferrer" class="card-link" data-i18n="products.githubLink">
+                Lihat di GitHub &rarr;
+              </a>
+              <span class="status-pill">Auto4 Macro</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-tag" data-i18n="products.p3.tag">Studio Peramban</span>
+            <button type="button" class="card-shot" data-lightbox-src="./assets/aegcanvas-web.jpg" data-lightbox-title-key="products.p3.title">
+              <img src="./assets/aegcanvas-web.jpg" alt="AegCanvas" loading="lazy" />
+              <span class="card-shot-hint" data-i18n="products.zoomHint">Klik untuk perbesar</span>
+            </button>
+            <h3 data-i18n="products.p3.title">AegCanvas</h3>
+            <p data-i18n-html="products.p3.desc">
+              Studio takarir <code>.ass</code> berbasis web yang menggabungkan transkripsi audio Whisper,
+              penyelarasan gelombang suara interaktif, dan perenderan kanvas <code>jassub</code> langsung di peramban.
+            </p>
+            <div class="card-footer">
+              <span class="card-link" style="color: var(--text-muted); cursor: default;" data-i18n="products.p3.label">Studio Takarir</span>
+              <span class="status-pill">jassub + Whisper</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="features.eyebrow">Mengapa GarisMiring-an8</div>
+          <h2 class="section-title" data-i18n="features.title">Dirancang untuk kasus nyata fansub &amp; pelokalan</h2>
+          <p class="section-desc" data-i18n="features.desc">Penerjemah umum sering merusak tag override dan waktu tayang. Kami membangun alur yang memahami format ASS sejak awal.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">{\pos} {\an8} {\p1}</div>
+            <h3 data-i18n="features.f1.title">Pelestarian Tag Asli ASS</h3>
+            <p data-i18n-html="features.f1.desc">
+              Menjaga <code>[Script Info]</code>, <code>[V4+ Styles]</code>, <code>[Fonts]</code>,
+              gambar vektor <code>{\p1}</code>, tag override sebaris, dan pemisah baris <code>\N</code> tetap utuh.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">aku / kau</div>
+            <h3 data-i18n="features.f2.title">Bahasa Indonesia Alami &amp; Konteks Penutur</h3>
+            <p data-i18n="features.f2.desc">
+              Memanfaatkan nama penutur, jendela konteks geser 8 baris lintas-batch, dan catatan glosarium khusus
+              agar kata ganti, sapaan, dan gaya bicara tetap konsisten.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">CLI &rarr; API</div>
+            <h3 data-i18n="features.f3.title">Dukungan Langganan Multi-CLI</h3>
+            <p data-i18n-html="features.f3.desc">
+              Gunakan login CLI <code>agy</code>, <code>claude</code>, <code>codex</code>, atau <code>gemini</code>
+              yang sudah ada—dengan cadangan otomatis ke <code>GEMINI_API_KEY</code> bila diperlukan.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">100% Lokal</div>
+            <h3 data-i18n="features.f4.title">Alur Kerja Lokal Tanpa Jejak</h3>
+            <p data-i18n-html="features.f4.desc">
+              Tanpa bundler, tanpa basis data eksternal, dan tanpa perantara SaaS. Naskah takarirmu tetap berada di
+              perangkatmu dari awal hingga ekspor <code>.id.ass</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="demo.eyebrow">Pameran Sebelum &amp; Sesudah</div>
+          <h2 class="section-title" data-i18n="demo.title">Hasil nyata [Events] .ass, berdampingan</h2>
+          <p class="section-desc" data-i18n-html="demo.desc">
+            Dari <em>Kyouran Reijou Nia Liston</em>—lihat bagaimana <code>{\pos(960,181.4)}</code>,
+            <code>{\an8}</code>, stempel waktu, gaya, dan jeda <code>\N</code> tetap terjaga.
+          </p>
+        </div>
+
+        <div class="demo-shell reveal">
+          <div class="demo-toolbar">
+            <span class="demo-title">nia-liston-mini.ass &rarr; nia-liston-mini.id.ass</span>
+            <div class="demo-actions">
+              <div class="tab-group" role="tablist" aria-label="Mode tampilan demo">
+                <button type="button" class="tab-btn active" data-demo-tab="side" role="tab" aria-selected="true" data-i18n="tabs.side">Berdampingan</button>
+                <button type="button" class="tab-btn" data-demo-tab="before" role="tab" aria-selected="false" data-i18n="tabs.before">Sebelum (EN)</button>
+                <button type="button" class="tab-btn" data-demo-tab="after" role="tab" aria-selected="false" data-i18n="tabs.after">Sesudah (ID)</button>
+              </div>
+              <button id="copyDemoBtn" type="button" class="btn btn-sm" data-i18n="demo.copy">Salin .ass Indonesia</button>
+            </div>
+          </div>
+
+          <div class="demo-content">
+            <div id="demoPanels" class="demo-panels">
+              <div id="demoBeforePanel" class="demo-panel">
+                <div class="demo-panel-head" data-i18n="demo.beforeHead">Sebelum (Inggris)</div>
+                <pre id="demoBeforeCode"></pre>
+              </div>
+              <div id="demoAfterPanel" class="demo-panel">
+                <div class="demo-panel-head" data-i18n="demo.afterHead">Sesudah (Indonesia)</div>
+                <pre id="demoAfterCode"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="./assets/logo.png" alt="Logo GarisMiring-an8" class="brand-logo" />
+        <div>
+          <strong>GarisMiring-an8</strong>
+          <div class="footer-tagline" data-i18n="footer.tagline">Perangkat takarir Indonesia berbasis ASS.</div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/Pcpkomputer/takarir-ai" target="_blank" rel="noopener noreferrer">takarir-ai</a>
+        <a href="https://github.com/Pcpkomputer/takarir-ai.lua" target="_blank" rel="noopener noreferrer">takarir-ai.lua</a>
+        <a href="#products" data-i18n="nav.products">Produk</a>
+        <a href="#demo" data-i18n="nav.demo">Demo</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightboxModal" class="lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <h3 id="lightboxTitle" class="lightbox-title"></h3>
+        <button id="lightboxCloseBtn" type="button" class="lightbox-close" aria-label="Tutup" data-i18n-aria="lightbox.close" data-lightbox-close>&times;</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
 </body>
-
 </html>

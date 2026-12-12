@@ -1,0 +1,515 @@
+(() => {
+  const I18N = {
+    id: {
+      'nav.products': 'Produk',
+      'nav.demo': 'Demo',
+      'nav.features': 'Fitur',
+      'nav.cta': 'Mulai Sekarang',
+      'hero.badge': '{\\an8} Rangkaian Takarir & Terjemahan',
+      'hero.headline': 'Terjemahkan Takarir <span class="highlight">.ass</span> ke Bahasa Indonesia Alami—Tanpa Merusak Tag.',
+      'hero.lead':
+        'Dibuat khusus untuk fansubber anime, pelokal film, dan penerjemah media. Pertahankan setiap <code>{\\pos}</code>, <code>{\\an8}</code>, gambar vektor, dan pemisah baris <code>\\N</code> saat menerjemahkan massal dengan langganan AI CLI milikmu sendiri.',
+      'hero.ctaPrimary': 'Jelajahi Produk',
+      'hero.ctaSecondary': 'Lihat Demo Langsung',
+      'tabs.before': 'Sebelum (EN)',
+      'tabs.after': 'Sesudah (ID)',
+      'tabs.side': 'Berdampingan',
+      'products.eyebrow': 'Rangkaian Produk',
+      'products.title': 'Alat khusus untuk setiap tahap alur kerja .ass',
+      'products.desc':
+        'Jalankan secara lokal tanpa ketergantungan cloud—baik lewat UI peramban, otomasi Aegisub, maupun studio takarir web.',
+      'products.p1.tag': 'Aplikasi Web · Node.js',
+      'products.p1.title': 'Takarir AI Web App',
+      'products.p1.desc':
+        'Penerjemah batch <code>.ass</code> lokal berbasis Node.js dengan progres SSE langsung, filter gaya cerdas, konteks lintas-batch 8 baris, catatan glosarium, dan penyuntingan baris langsung.',
+      'products.p2.tag': 'Aegisub · Lua 5.1',
+      'products.p2.title': 'Takarir AI for Aegisub',
+      'products.p2.desc':
+        'Makro Automation 4 mandiri (<code>takarir-ai.lua</code>) yang menerjemahkan langsung di dalam grid Aegisub memakai CLI <code>agy</code>, <code>claude</code>, <code>codex</code>, <code>gemini</code>, atau Gemini API di macOS, Windows, dan Linux.',
+      'products.p3.tag': 'Studio Peramban',
+      'products.p3.title': 'AegCanvas',
+      'products.p3.desc':
+        'Studio takarir <code>.ass</code> berbasis web yang menggabungkan transkripsi audio Whisper, penyelarasan gelombang suara interaktif, dan perenderan kanvas <code>jassub</code> langsung di peramban.',
+      'products.githubLink': 'Lihat di GitHub →',
+      'products.p3.label': 'Studio Takarir',
+      'products.zoomHint': 'Klik untuk perbesar',
+      'lightbox.close': 'Tutup',
+      'features.eyebrow': 'Mengapa GarisMiring-an8',
+      'features.title': 'Dirancang untuk kasus nyata fansub & pelokalan',
+      'features.desc':
+        'Penerjemah umum sering merusak tag override dan waktu tayang. Kami membangun alur yang memahami format ASS sejak awal.',
+      'features.f1.title': 'Pelestarian Tag Asli ASS',
+      'features.f1.desc':
+        'Menjaga <code>[Script Info]</code>, <code>[V4+ Styles]</code>, <code>[Fonts]</code>, gambar vektor <code>{\\p1}</code>, tag override sebaris, dan pemisah baris <code>\\N</code> tetap utuh.',
+      'features.f2.title': 'Bahasa Indonesia Alami & Konteks Penutur',
+      'features.f2.desc':
+        'Memanfaatkan nama penutur, jendela konteks geser 8 baris lintas-batch, dan catatan glosarium khusus agar kata ganti, sapaan, dan gaya bicara tetap konsisten.',
+      'features.f3.title': 'Dukungan Langganan Multi-CLI',
+      'features.f3.desc':
+        'Gunakan login CLI <code>agy</code>, <code>claude</code>, <code>codex</code>, atau <code>gemini</code> yang sudah ada—dengan cadangan otomatis ke <code>GEMINI_API_KEY</code> bila diperlukan.',
+      'features.f4.title': 'Alur Kerja Lokal Tanpa Jejak',
+      'features.f4.desc':
+        'Tanpa bundler, tanpa basis data eksternal, dan tanpa perantara SaaS. Naskah takarirmu tetap berada di perangkatmu dari awal hingga ekspor <code>.id.ass</code>.',
+      'demo.eyebrow': 'Pameran Sebelum & Sesudah',
+      'demo.title': 'Hasil nyata [Events] .ass, berdampingan',
+      'demo.desc':
+        'Dari <em>Kyouran Reijou Nia Liston</em>—lihat bagaimana <code>{\\pos(960,181.4)}</code>, <code>{\\an8}</code>, stempel waktu, gaya, dan jeda <code>\\N</code> tetap terjaga.',
+      'demo.copy': 'Salin .ass Indonesia',
+      'demo.copied': 'Tersalin!',
+      'demo.copyFailed': 'Gagal menyalin',
+      'demo.beforeHead': 'Sebelum (Inggris)',
+      'demo.afterHead': 'Sesudah (Indonesia)',
+      'footer.tagline': 'Perangkat takarir Indonesia berbasis ASS.',
+    },
+    en: {
+      'nav.products': 'Products',
+      'nav.demo': 'Demo',
+      'nav.features': 'Features',
+      'nav.cta': 'Get Started',
+      'hero.badge': '{\\an8} Subtitle & Translation Suite',
+      'hero.headline': 'Translate <span class="highlight">.ass</span> Subtitles to Natural Indonesian—Zero Broken Tags.',
+      'hero.lead':
+        'Built for anime fansubbers, film localizers, and media translators. Preserve every <code>{\\pos}</code>, <code>{\\an8}</code>, vector drawing, and <code>\\N</code> line break while batch-translating with your own AI CLI subscriptions.',
+      'hero.ctaPrimary': 'Explore Products',
+      'hero.ctaSecondary': 'See Live Demo',
+      'tabs.before': 'Before (EN)',
+      'tabs.after': 'After (ID)',
+      'tabs.side': 'Side-by-Side',
+      'products.eyebrow': 'Product Suite',
+      'products.title': 'Tools tailored for every stage of your .ass workflow',
+      'products.desc':
+        'Run locally with zero cloud lock-in—whether you prefer a browser UI, Aegisub Automation, or a full web subtitle studio.',
+      'products.p1.tag': 'Web App · Node.js',
+      'products.p1.title': 'Takarir AI Web App',
+      'products.p1.desc':
+        'Local Node.js <code>.ass</code> batch translator with live SSE progress, smart style filtering, 8-line cross-batch context, custom glossary notes, and inline translation editing.',
+      'products.p2.tag': 'Aegisub · Lua 5.1',
+      'products.p2.title': 'Takarir AI for Aegisub',
+      'products.p2.desc':
+        'Self-contained Automation 4 macro (<code>takarir-ai.lua</code>) that translates directly inside your Aegisub grid using <code>agy</code>, <code>claude</code>, <code>codex</code>, <code>gemini</code> CLIs, or Gemini API on macOS, Windows, and Linux.',
+      'products.p3.tag': 'Browser Studio',
+      'products.p3.title': 'AegCanvas',
+      'products.p3.desc':
+        'Web-based <code>.ass</code> subtitle studio combining Whisper audio transcription, interactive waveform timing, and live <code>jassub</code> canvas rendering directly in the browser.',
+      'products.githubLink': 'View on GitHub →',
+      'products.p3.label': 'Subtitle Studio',
+      'products.zoomHint': 'Click to enlarge',
+      'lightbox.close': 'Close',
+      'features.eyebrow': 'Why GarisMiring-an8',
+      'features.title': 'Designed around real fansub & localization edge cases',
+      'features.desc':
+        'Generic translators mangled override tags and broke timing. We built an ASS-first pipeline from the ground up.',
+      'features.f1.title': 'ASS-Native Tag Preservation',
+      'features.f1.desc':
+        'Keeps <code>[Script Info]</code>, <code>[V4+ Styles]</code>, <code>[Fonts]</code>, <code>{\\p1}</code> vector drawings, inline override tags, and <code>\\N</code> line breaks completely intact.',
+      'features.f2.title': 'Natural Indonesian & Speaker Context',
+      'features.f2.desc':
+        'Uses character speaker names, an 8-line cross-batch sliding context window, and custom glossary notes to keep pronouns, honorifics, and tone consistent.',
+      'features.f3.title': 'Multi-CLI Subscription Support',
+      'features.f3.desc':
+        'Use your existing <code>agy</code>, <code>claude</code>, <code>codex</code>, or <code>gemini</code> CLI login—with automatic fallback to <code>GEMINI_API_KEY</code> when needed.',
+      'features.f4.title': 'Zero-Footprint Local Workflow',
+      'features.f4.desc':
+        'No bundlers, no external databases, and no third-party SaaS middlemen. Your subtitle scripts stay on your machine from parse to <code>.id.ass</code> export.',
+      'demo.eyebrow': 'Before & After Showcase',
+      'demo.title': 'Real .ass [Events] output, side by side',
+      'demo.desc':
+        'From <em>Kyouran Reijou Nia Liston</em>—notice how <code>{\\pos(960,181.4)}</code>, <code>{\\an8}</code>, timestamps, styles, and <code>\\N</code> breaks remain untouched.',
+      'demo.copy': 'Copy Indonesian .ass',
+      'demo.copied': 'Copied!',
+      'demo.copyFailed': 'Copy failed',
+      'demo.beforeHead': 'Before (English)',
+      'demo.afterHead': 'After (Indonesian)',
+      'footer.tagline': 'ASS-native Indonesian subtitle tooling.',
+    },
+  };
+
+  let currentLang = 'id';
+  let currentHeroMode = 'before';
+
+  const HERO_BEFORE = [
+    {
+      meta: 'Dialogue: 0,0:00:00.00,0:00:03.69,Roboto Medium (Signs),,0,0,0,,',
+      tags: ['{\\pos(960,181.4)}'],
+      text: 'Kyouran Reijou Nia Liston Mini Anime',
+    },
+    {
+      meta: 'Dialogue: 0,0:00:09.61,0:00:12.78,Roboto Medium,,0,0,0,,',
+      tags: ['{\\an8}'],
+      text: "One more time!\\NLet's have one more match, Nia!",
+    },
+    {
+      meta: 'Dialogue: 0,0:00:16.79,0:00:20.58,Roboto Medium,,0,0,0,,',
+      tags: [],
+      text: 'I was running while\\Nwearing weighted wristbands.',
+    },
+  ];
+
+  const HERO_AFTER = [
+    {
+      meta: 'Dialogue: 0,0:00:00.00,0:00:03.69,Roboto Medium (Signs),,0,0,0,,',
+      tags: ['{\\pos(960,181.4)}'],
+      text: 'Anime Mini Kyouran Reijou Nia Liston',
+    },
+    {
+      meta: 'Dialogue: 0,0:00:09.61,0:00:12.78,Roboto Medium,,0,0,0,,',
+      tags: ['{\\an8}'],
+      text: 'Sekali lagi!\\NAyo tanding sekali lagi, Nia!',
+    },
+    {
+      meta: 'Dialogue: 0,0:00:16.79,0:00:20.58,Roboto Medium,,0,0,0,,',
+      tags: [],
+      text: 'Aku berlari sambil\\Nmemakai gelang pemberat.',
+    },
+  ];
+
+  const DEMO_BEFORE_ASS = `[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.69,Roboto Medium (Signs),,0,0,0,,{\\pos(960,181.4)}Kyouran Reijou Nia Liston Mini Anime
+Dialogue: 0,0:00:00.00,0:00:03.69,Roboto Medium (Signs),,0,0,0,,{\\pos(960,973.4)}My Dog is Even Faster Memorandum
+Dialogue: 0,0:00:05.19,0:00:07.78,Roboto Medium,,0,0,0,,I... I lost.
+Dialogue: 0,0:00:08.21,0:00:10.19,Roboto Medium,,0,0,0,,Well then, off to strike the set...
+Dialogue: 0,0:00:09.61,0:00:12.78,Roboto Medium,,0,0,0,,{\\an8}One more time!\\NLet's have one more match, Nia!
+Dialogue: 0,0:00:13.71,0:00:15.15,Roboto Medium,,0,0,0,,But...
+Dialogue: 0,0:00:15.15,0:00:16.69,Roboto Medium,,0,0,0,,To tell you the truth...
+Dialogue: 0,0:00:16.79,0:00:20.58,Roboto Medium,,0,0,0,,I was running while\\Nwearing weighted wristbands.
+Dialogue: 0,0:00:21.02,0:00:22.89,Roboto Medium,,0,0,0,,Now then, once more!
+Dialogue: 0,0:00:24.31,0:00:25.79,Roboto Medium,,0,0,0,,Okay...
+Dialogue: 0,0:00:27.26,0:00:30.05,Roboto Medium,,0,0,0,,I... I lost.
+Dialogue: 0,0:00:32.94,0:00:34.24,Roboto Medium,,0,0,0,,Well then, now...
+Dialogue: 0,0:00:33.67,0:00:34.99,Roboto Medium,,0,0,0,,{\\an8}I'm not done yet!
+Dialogue: 0,0:00:35.21,0:00:40.11,Roboto Medium,,0,0,0,,It looks like it's finally time to use the\\NAltoire family's secret running style.
+Dialogue: 0,0:00:40.48,0:00:42.91,Roboto Medium,,0,0,0,,Why didn't you use it a moment ago...?
+Dialogue: 0,0:00:42.91,0:00:44.69,Roboto Medium,,0,0,0,,Now then, once more!
+Dialogue: 0,0:00:49.37,0:00:51.64,Roboto Medium,,0,0,0,,I lost again!
+Dialogue: 0,0:00:54.87,0:00:57.43,Roboto Medium,,0,0,0,,Do you want me to give you a handicap?
+Dialogue: 0,0:00:58.45,0:01:01.55,Roboto Medium,,0,0,0,,Winning in such a way would bring\\Nshame upon the Altoire family.
+Dialogue: 0,0:01:02.53,0:01:05.90,Roboto Medium,,0,0,0,,But... if you're willing to go that far...
+Dialogue: 0,0:01:10.30,0:01:10.98,Roboto Medium,,0,0,0,,Nia...
+Dialogue: 0,0:01:11.65,0:01:13.85,Roboto Medium,,0,0,0,,After resting for a bit...
+Dialogue: 0,0:01:14.49,0:01:16.65,Roboto Medium,,0,0,0,,One last match...
+Dialogue: 0,0:01:18.18,0:01:20.23,Roboto Medium,,0,0,0,,She hates losing more than I expected.`;
+
+  const DEMO_AFTER_ASS = `[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.69,Roboto Medium (Signs),,0,0,0,,{\\pos(960,181.4)}Anime Mini Kyouran Reijou Nia Liston
+Dialogue: 0,0:00:00.00,0:00:03.69,Roboto Medium (Signs),,0,0,0,,{\\pos(960,973.4)}Catatan Anjingku Bahkan Lebih Cepat
+Dialogue: 0,0:00:05.19,0:00:07.78,Roboto Medium,,0,0,0,,Aku... Aku kalah.
+Dialogue: 0,0:00:08.21,0:00:10.19,Roboto Medium,,0,0,0,,Kalau begitu, saatnya membereskan set...
+Dialogue: 0,0:00:09.61,0:00:12.78,Roboto Medium,,0,0,0,,{\\an8}Sekali lagi!\\NAyo tanding sekali lagi, Nia!
+Dialogue: 0,0:00:13.71,0:00:15.15,Roboto Medium,,0,0,0,,Tapi...
+Dialogue: 0,0:00:15.15,0:00:16.69,Roboto Medium,,0,0,0,,Sejujurnya...
+Dialogue: 0,0:00:16.79,0:00:20.58,Roboto Medium,,0,0,0,,Aku berlari sambil\\Nmemakai gelang pemberat.
+Dialogue: 0,0:00:21.02,0:00:22.89,Roboto Medium,,0,0,0,,Nah, sekali lagi!
+Dialogue: 0,0:00:24.31,0:00:25.79,Roboto Medium,,0,0,0,,Baiklah...
+Dialogue: 0,0:00:27.26,0:00:30.05,Roboto Medium,,0,0,0,,Aku... Aku kalah.
+Dialogue: 0,0:00:32.94,0:00:34.24,Roboto Medium,,0,0,0,,Kalau begitu, sekarang...
+Dialogue: 0,0:00:33.67,0:00:34.99,Roboto Medium,,0,0,0,,{\\an8}Aku belum selesai!
+Dialogue: 0,0:00:35.21,0:00:40.11,Roboto Medium,,0,0,0,,Sepertinya akhirnya tiba saatnya menggunakan\\Ngaya lari rahasia keluarga Altoire.
+Dialogue: 0,0:00:40.48,0:00:42.91,Roboto Medium,,0,0,0,,Kenapa tidak kau pakai tadi...?
+Dialogue: 0,0:00:42.91,0:00:44.69,Roboto Medium,,0,0,0,,Nah, sekali lagi!
+Dialogue: 0,0:00:49.37,0:00:51.64,Roboto Medium,,0,0,0,,Aku kalah lagi!
+Dialogue: 0,0:00:54.87,0:00:57.43,Roboto Medium,,0,0,0,,Mau aku beri keringanan?
+Dialogue: 0,0:00:58.45,0:01:01.55,Roboto Medium,,0,0,0,,Menang dengan cara seperti itu akan\\Nmempermalukan keluarga Altoire.
+Dialogue: 0,0:01:02.53,0:01:05.90,Roboto Medium,,0,0,0,,Tapi... kalau kau sampai sebegitunya...
+Dialogue: 0,0:01:10.30,0:01:10.98,Roboto Medium,,0,0,0,,Nia...
+Dialogue: 0,0:01:11.65,0:01:13.85,Roboto Medium,,0,0,0,,Setelah istirahat sebentar...
+Dialogue: 0,0:01:14.49,0:01:16.65,Roboto Medium,,0,0,0,,Satu pertandingan terakhir...
+Dialogue: 0,0:01:18.18,0:01:20.23,Roboto Medium,,0,0,0,,Dia ternyata lebih tidak mau kalah dari dugaanku.`;
+
+  function t(key) {
+    const dict = I18N[currentLang] || I18N.id;
+    return dict[key] || I18N.id[key] || key;
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang === 'en' ? 'en' : 'id';
+    document.documentElement.lang = currentLang;
+
+    try {
+      localStorage.setItem('gm_lang', currentLang);
+    } catch {
+      // Ignore storage restrictions
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      el.textContent = t(key);
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-html');
+      el.innerHTML = t(key);
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria');
+      el.setAttribute('aria-label', t(key));
+    });
+
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      const isActive = btn.getAttribute('data-lang-btn') === currentLang;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+
+    renderHeroPreview(currentHeroMode);
+  }
+
+  function createAssLineElement(item) {
+    const div = document.createElement('div');
+    div.className = 'ass-line';
+
+    const meta = document.createElement('span');
+    meta.className = 'ass-meta';
+    meta.textContent = item.meta;
+    div.appendChild(meta);
+
+    for (const tag of item.tags) {
+      const tagEl = document.createElement('span');
+      tagEl.className = 'ass-tag';
+      tagEl.textContent = tag;
+      div.appendChild(tagEl);
+    }
+
+    const parts = item.text.split('\\N');
+    parts.forEach((part, idx) => {
+      if (idx > 0) {
+        const brTag = document.createElement('span');
+        brTag.className = 'ass-tag';
+        brTag.textContent = '\\N';
+        div.appendChild(brTag);
+      }
+      div.appendChild(document.createTextNode(part));
+    });
+
+    return div;
+  }
+
+  function renderHeroPreview(mode) {
+    currentHeroMode = mode;
+    const container = document.getElementById('heroPreviewBody');
+    if (!container) return;
+    container.innerHTML = '';
+
+    if (mode === 'side') {
+      const grid = document.createElement('div');
+      grid.className = 'side-grid';
+
+      const left = document.createElement('div');
+      const leftLabel = document.createElement('div');
+      leftLabel.className = 'side-col-label';
+      leftLabel.textContent = t('tabs.before');
+      left.appendChild(leftLabel);
+      HERO_BEFORE.forEach((line) => left.appendChild(createAssLineElement(line)));
+
+      const right = document.createElement('div');
+      const rightLabel = document.createElement('div');
+      rightLabel.className = 'side-col-label';
+      rightLabel.textContent = t('tabs.after');
+      right.appendChild(rightLabel);
+      HERO_AFTER.forEach((line) => right.appendChild(createAssLineElement(line)));
+
+      grid.append(left, right);
+      container.appendChild(grid);
+      return;
+    }
+
+    const lines = mode === 'after' ? HERO_AFTER : HERO_BEFORE;
+    lines.forEach((line) => container.appendChild(createAssLineElement(line)));
+  }
+
+  function setupHeroTabs() {
+    const buttons = document.querySelectorAll('[data-hero-tab]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderHeroPreview(btn.getAttribute('data-hero-tab'));
+      });
+    });
+    renderHeroPreview('before');
+  }
+
+  function setupDemoSection() {
+    const beforeCode = document.getElementById('demoBeforeCode');
+    const afterCode = document.getElementById('demoAfterCode');
+    const panelsWrap = document.getElementById('demoPanels');
+    const beforePanel = document.getElementById('demoBeforePanel');
+    const afterPanel = document.getElementById('demoAfterPanel');
+    const copyBtn = document.getElementById('copyDemoBtn');
+    const tabBtns = document.querySelectorAll('[data-demo-tab]');
+
+    if (beforeCode) beforeCode.textContent = DEMO_BEFORE_ASS;
+    if (afterCode) afterCode.textContent = DEMO_AFTER_ASS;
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        const mode = btn.getAttribute('data-demo-tab');
+        if (mode === 'before') {
+          panelsWrap.classList.add('single');
+          beforePanel.classList.remove('hidden');
+          afterPanel.classList.add('hidden');
+        } else if (mode === 'after') {
+          panelsWrap.classList.add('single');
+          beforePanel.classList.add('hidden');
+          afterPanel.classList.remove('hidden');
+        } else {
+          panelsWrap.classList.remove('single');
+          beforePanel.classList.remove('hidden');
+          afterPanel.classList.remove('hidden');
+        }
+      });
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(DEMO_AFTER_ASS);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = DEMO_AFTER_ASS;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          copyBtn.textContent = t('demo.copied');
+          setTimeout(() => {
+            copyBtn.textContent = t('demo.copy');
+          }, 1800);
+        } catch {
+          copyBtn.textContent = t('demo.copyFailed');
+          setTimeout(() => {
+            copyBtn.textContent = t('demo.copy');
+          }, 1800);
+        }
+      });
+    }
+  }
+
+  function setupLanguageToggle() {
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.getAttribute('data-lang-btn'));
+      });
+    });
+
+    let savedLang = 'id';
+    try {
+      savedLang = localStorage.getItem('gm_lang') || 'id';
+    } catch {
+      savedLang = 'id';
+    }
+    applyLanguage(savedLang);
+  }
+
+  function setupMobileMenu() {
+    const toggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('mobileMenu');
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  function setupRevealAnimations() {
+    const items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    items.forEach((el) => observer.observe(el));
+  }
+
+  function setupLightbox() {
+    const modal = document.getElementById('lightboxModal');
+    const imgEl = document.getElementById('lightboxImg');
+    const titleEl = document.getElementById('lightboxTitle');
+    const closeBtn = document.getElementById('lightboxCloseBtn');
+    if (!modal || !imgEl || !titleEl) return;
+
+    let lastTrigger = null;
+
+    function openLightbox(trigger) {
+      const src = trigger.getAttribute('data-lightbox-src');
+      const titleKey = trigger.getAttribute('data-lightbox-title-key');
+      const title = titleKey ? t(titleKey) : '';
+      if (!src) return;
+
+      lastTrigger = trigger;
+      imgEl.src = src;
+      imgEl.alt = title;
+      titleEl.textContent = title;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      if (modal.classList.contains('hidden')) return;
+      modal.classList.add('hidden');
+      imgEl.src = '';
+      document.body.style.overflow = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    }
+
+    document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+      btn.addEventListener('click', () => openLightbox(btn));
+    });
+
+    modal.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+      el.addEventListener('click', closeLightbox);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+  }
+
+  setupHeroTabs();
+  setupDemoSection();
+  setupLanguageToggle();
+  setupMobileMenu();
+  setupRevealAnimations();
+  setupLightbox();
+})();
