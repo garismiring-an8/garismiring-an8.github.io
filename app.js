@@ -35,7 +35,7 @@
       'products.p4.tag': 'Aegisub Typeset Otomatis',
       'products.p4.title': 'Takarir AI: Auto-Typeset',
       'products.p4.desc':
-        'OCR papan/sign multimodal + terjemahan langsung di Aegisub, perspektif 3D deterministik (<code>Perspective.py</code>), pencocokan gradien 5-stop presisi piksel via <code>ffmpeg</code>, serta unduhan otomatis Google Fonts dan deteksi keluarga TTF.',
+        'OCR papan/sign multimodal + terjemahan langsung di Aegisub, perspektif 3D deterministik, pencocokan gradien 5-stop presisi piksel via <code>ffmpeg</code>, serta unduhan otomatis Google Fonts dan deteksi keluarga TTF.',
       'products.zoomHint': 'Klik untuk perbesar',
       'lightbox.close': 'Tutup',
       'typeset.eyebrow': 'Auto-Typeset Visual Showcase',
@@ -111,7 +111,7 @@
       'products.p4.tag': 'Aegisub Auto-Typeset',
       'products.p4.title': 'Takarir AI: Auto-Typeset',
       'products.p4.desc':
-        'Multimodal sign OCR + translation right inside Aegisub, deterministic 3D perspective (<code>Perspective.py</code>), pixel-exact <code>ffmpeg</code> 5-stop gradient mask matching, plus automatic Google Fonts download and TTF family detection.',
+        'Multimodal sign OCR + translation right inside Aegisub, deterministic 3D perspective, pixel-exact <code>ffmpeg</code> 5-stop gradient mask matching, plus automatic Google Fonts download and TTF family detection.',
       'products.zoomHint': 'Click to enlarge',
       'lightbox.close': 'Close',
       'typeset.eyebrow': 'Auto-Typeset Visual Showcase',
