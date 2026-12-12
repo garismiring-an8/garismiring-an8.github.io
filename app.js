@@ -31,7 +31,7 @@
       'products.p3.desc':
         'Studio takarir <code>.ass</code> berbasis web yang menggabungkan transkripsi audio Whisper, penyelarasan gelombang suara interaktif, dan perenderan kanvas <code>jassub</code> langsung di peramban.',
       'products.githubLink': 'Lihat di GitHub →',
-      'products.p3.label': 'Studio Takarir',
+      'products.p3.label': 'Buka AegCanvas →',
       'products.zoomHint': 'Klik untuk perbesar',
       'lightbox.close': 'Tutup',
       'features.eyebrow': 'Mengapa GarisMiring-an8',
@@ -92,7 +92,7 @@
       'products.p3.desc':
         'Web-based <code>.ass</code> subtitle studio combining Whisper audio transcription, interactive waveform timing, and live <code>jassub</code> canvas rendering directly in the browser.',
       'products.githubLink': 'View on GitHub →',
-      'products.p3.label': 'Subtitle Studio',
+      'products.p3.label': 'Open AegCanvas →',
       'products.zoomHint': 'Click to enlarge',
       'lightbox.close': 'Close',
       'features.eyebrow': 'Why GarisMiring-an8',
