@@ -22,7 +22,7 @@
       'products.p1.title': 'Takarir AI Web App',
       'products.p1.desc':
         'Penerjemah batch <code>.ass</code> lokal berbasis Node.js dengan progres SSE langsung, filter gaya cerdas, konteks lintas-batch 8 baris, catatan glosarium, dan penyuntingan baris langsung.',
-      'products.p2.tag': 'Aegisub · Lua 5.1',
+      'products.p2.tag': 'Aegisub Terjemah Otomatis',
       'products.p2.title': 'Takarir AI for Aegisub',
       'products.p2.desc':
         'Makro Automation 4 mandiri (<code>takarir-ai.lua</code>) yang menerjemahkan langsung di dalam grid Aegisub memakai CLI <code>agy</code>, <code>claude</code>, <code>codex</code>, <code>gemini</code>, atau Gemini API di macOS, Windows, dan Linux.',
@@ -32,7 +32,7 @@
         'Studio takarir <code>.ass</code> berbasis web yang menggabungkan transkripsi audio Whisper, penyelarasan gelombang suara interaktif, dan perenderan kanvas <code>jassub</code> langsung di peramban.',
       'products.githubLink': 'Lihat di GitHub →',
       'products.p3.label': 'Buka AegCanvas →',
-      'products.p4.tag': '04 · Aegisub Auto-Typeset',
+      'products.p4.tag': 'Aegisub Auto-Typeset',
       'products.p4.title': 'Takarir AI: Auto-Typeset',
       'products.p4.desc':
         'OCR papan/sign multimodal + terjemahan langsung di Aegisub, perspektif 3D deterministik (<code>Perspective.py</code>), pencocokan gradien 5-stop presisi piksel via <code>ffmpeg</code>, serta unduhan otomatis Google Fonts dan deteksi keluarga TTF.',
@@ -98,7 +98,7 @@
       'products.p1.title': 'Takarir AI Web App',
       'products.p1.desc':
         'Local Node.js <code>.ass</code> batch translator with live SSE progress, smart style filtering, 8-line cross-batch context, custom glossary notes, and inline translation editing.',
-      'products.p2.tag': 'Aegisub · Lua 5.1',
+      'products.p2.tag': 'Aegisub Auto Translate',
       'products.p2.title': 'Takarir AI for Aegisub',
       'products.p2.desc':
         'Self-contained Automation 4 macro (<code>takarir-ai.lua</code>) that translates directly inside your Aegisub grid using <code>agy</code>, <code>claude</code>, <code>codex</code>, <code>gemini</code> CLIs, or Gemini API on macOS, Windows, and Linux.',
@@ -108,7 +108,7 @@
         'Web-based <code>.ass</code> subtitle studio combining Whisper audio transcription, interactive waveform timing, and live <code>jassub</code> canvas rendering directly in the browser.',
       'products.githubLink': 'View on GitHub →',
       'products.p3.label': 'Open AegCanvas →',
-      'products.p4.tag': '04 · Aegisub Auto-Typeset',
+      'products.p4.tag': 'Aegisub Auto-Typeset',
       'products.p4.title': 'Takarir AI: Auto-Typeset',
       'products.p4.desc':
         'Multimodal sign OCR + translation right inside Aegisub, deterministic 3D perspective (<code>Perspective.py</code>), pixel-exact <code>ffmpeg</code> 5-stop gradient mask matching, plus automatic Google Fonts download and TTF family detection.',
