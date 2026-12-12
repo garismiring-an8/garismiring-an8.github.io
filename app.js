@@ -50,7 +50,7 @@
       'features.f4.title': 'Alur Kerja Lokal Tanpa Jejak',
       'features.f4.desc':
         'Tanpa bundler, tanpa basis data eksternal, dan tanpa perantara SaaS. Naskah takarirmu tetap berada di perangkatmu dari awal hingga ekspor <code>.id.ass</code>.',
-      'demo.eyebrow': 'Pameran Sebelum & Sesudah',
+      'demo.eyebrow': 'Showcase Sebelum & Sesudah',
       'demo.title': 'Hasil nyata [Events] .ass, berdampingan',
       'demo.desc':
         'Dari <em>Kyouran Reijou Nia Liston</em>—lihat bagaimana <code>{\\pos(960,181.4)}</code>, <code>{\\an8}</code>, stempel waktu, gaya, dan jeda <code>\\N</code> tetap terjaga.',
