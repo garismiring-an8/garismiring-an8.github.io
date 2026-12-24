@@ -115,9 +115,9 @@
     <section id="products" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-eyebrow" data-i18n="products.eyebrow">Rangkaian Produk</div>
-          <h2 class="section-title" data-i18n="products.title">Alat khusus untuk setiap tahap alur kerja .ass</h2>
-          <p class="section-desc" data-i18n="products.desc">Jalankan secara lokal tanpa ketergantungan cloud—baik lewat UI peramban, otomasi Aegisub, maupun studio takarir web.</p>
+          <div class="section-eyebrow" data-i18n="products.web.eyebrow">Rangkaian Produk · Web</div>
+          <h2 class="section-title" data-i18n="products.web.title">Alat .ass berbasis web &amp; peramban</h2>
+          <p class="section-desc" data-i18n="products.web.desc">Jalankan UI lokal lewat Node.js atau langsung olah takarir di studio peramban—tanpa perlu membuka Aegisub.</p>
         </div>
 
         <div class="products-grid">
@@ -141,6 +141,36 @@
           </article>
 
           <article class="card reveal">
+            <span class="card-tag" data-i18n="products.p3.tag">Studio Peramban</span>
+            <button type="button" class="card-shot" data-lightbox-src="./assets/aegcanvas-web.webp" data-lightbox-title-key="products.p3.title">
+              <img src="./assets/aegcanvas-web.webp" alt="AegCanvas" loading="lazy" />
+              <span class="card-shot-hint" data-i18n="products.zoomHint">Klik untuk perbesar</span>
+            </button>
+            <h3 data-i18n="products.p3.title">AegCanvas</h3>
+            <p data-i18n-html="products.p3.desc">
+              Studio takarir <code>.ass</code> berbasis web yang menggabungkan transkripsi audio Whisper,
+              penyelarasan gelombang suara interaktif, dan perenderan kanvas <code>jassub</code> langsung di peramban.
+            </p>
+            <div class="card-footer">
+              <a href="https://aegcanvas.vercel.app" target="_blank" rel="noopener noreferrer" class="card-link" data-i18n="products.p3.label">
+                Buka AegCanvas &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="aegisub-products" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="products.aegisub.eyebrow">Rangkaian Produk · Aegisub</div>
+          <h2 class="section-title" data-i18n="products.aegisub.title">Otomasi terjemahan &amp; typeset di dalam Aegisub</h2>
+          <p class="section-desc" data-i18n="products.aegisub.desc">Makro Automation 4 yang berjalan langsung di grid Aegisub untuk menerjemahkan dialog hingga auto-typeset papan/sign 3D.</p>
+        </div>
+
+        <div class="products-grid">
+          <article class="card reveal">
             <span class="card-tag" data-i18n="products.p2.tag">Aegisub · Lua 5.1</span>
             <button type="button" class="card-shot" data-lightbox-src="./assets/aegisub-plugin.png" data-lightbox-title-key="products.p2.title">
               <img src="./assets/aegisub-plugin.png" alt="Takarir AI for Aegisub" loading="lazy" />
@@ -161,25 +191,6 @@
           </article>
 
           <article class="card reveal">
-            <span class="card-tag" data-i18n="products.p3.tag">Studio Peramban</span>
-            <button type="button" class="card-shot" data-lightbox-src="./assets/aegcanvas-web.webp" data-lightbox-title-key="products.p3.title">
-              <img src="./assets/aegcanvas-web.webp" alt="AegCanvas" loading="lazy" />
-              <span class="card-shot-hint" data-i18n="products.zoomHint">Klik untuk perbesar</span>
-            </button>
-            <h3 data-i18n="products.p3.title">AegCanvas</h3>
-            <p data-i18n-html="products.p3.desc">
-              Studio takarir <code>.ass</code> berbasis web yang menggabungkan transkripsi audio Whisper,
-              penyelarasan gelombang suara interaktif, dan perenderan kanvas <code>jassub</code> langsung di peramban.
-            </p>
-            <div class="card-footer">
-              <a href="https://aegcanvas.vercel.app" target="_blank" rel="noopener noreferrer" class="card-link" data-i18n="products.p3.label">
-                Buka AegCanvas &rarr;
-              </a>
-              <span class="status-pill">jassub + Whisper</span>
-            </div>
-          </article>
-
-          <article class="card reveal">
             <span class="card-tag" data-i18n="products.p4.tag">04 · Aegisub Auto-Typeset</span>
             <button type="button" class="card-shot card-shot-dialog" data-lightbox-src="./assets/takarir-typeset-plugin.png" data-lightbox-title-key="products.p4.title">
               <img src="./assets/takarir-typeset-plugin.png" alt="Takarir AI: Auto-Typeset" loading="lazy" />
@@ -195,7 +206,7 @@
               <a href="https://github.com/Pcpkomputer/takarir-typeset" target="_blank" rel="noopener noreferrer" class="card-link" data-i18n="products.githubLink">
                 Lihat di GitHub &rarr;
               </a>
-              <span class="status-pill">Auto4 + Python</span>
+              <span class="status-pill">Auto4 Macro</span>
             </div>
           </article>
         </div>

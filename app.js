@@ -14,10 +14,14 @@
       'tabs.before': 'Sebelum (EN)',
       'tabs.after': 'Sesudah (ID)',
       'tabs.side': 'Berdampingan',
-      'products.eyebrow': 'Rangkaian Produk',
-      'products.title': 'Alat khusus untuk setiap tahap alur kerja .ass',
-      'products.desc':
-        'Jalankan secara lokal tanpa ketergantungan cloud—baik lewat UI peramban, otomasi Aegisub, maupun studio takarir web.',
+      'products.web.eyebrow': 'Rangkaian Produk · Web',
+      'products.web.title': 'Alat .ass berbasis web & peramban',
+      'products.web.desc':
+        'Jalankan UI lokal lewat Node.js atau langsung olah takarir di studio peramban—tanpa perlu membuka Aegisub.',
+      'products.aegisub.eyebrow': 'Rangkaian Produk · Aegisub',
+      'products.aegisub.title': 'Otomasi terjemahan & typeset di dalam Aegisub',
+      'products.aegisub.desc':
+        'Makro Automation 4 yang berjalan langsung di grid Aegisub untuk menerjemahkan dialog hingga auto-typeset papan/sign 3D.',
       'products.p1.tag': 'Aplikasi Web · Node.js',
       'products.p1.title': 'Takarir AI Web App',
       'products.p1.desc':
@@ -90,10 +94,14 @@
       'tabs.before': 'Before (EN)',
       'tabs.after': 'After (ID)',
       'tabs.side': 'Side-by-Side',
-      'products.eyebrow': 'Product Suite',
-      'products.title': 'Tools tailored for every stage of your .ass workflow',
-      'products.desc':
-        'Run locally with zero cloud lock-in—whether you prefer a browser UI, Aegisub Automation, or a full web subtitle studio.',
+      'products.web.eyebrow': 'Product Suite · Web',
+      'products.web.title': 'Web & browser-based .ass tools',
+      'products.web.desc':
+        'Run a local Node.js UI or edit subtitles directly in a browser studio—no Aegisub required.',
+      'products.aegisub.eyebrow': 'Product Suite · Aegisub',
+      'products.aegisub.title': 'Automated translation & typesetting inside Aegisub',
+      'products.aegisub.desc':
+        'Automation 4 macros that run directly inside your Aegisub grid—from dialogue translation to 3D sign auto-typesetting.',
       'products.p1.tag': 'Web App · Node.js',
       'products.p1.title': 'Takarir AI Web App',
       'products.p1.desc':
