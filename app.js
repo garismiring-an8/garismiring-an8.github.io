@@ -33,7 +33,7 @@
       'products.p3.tag': 'Studio Peramban',
       'products.p3.title': 'AegCanvas',
       'products.p3.desc':
-        'Studio takarir <code>.ass</code> berbasis web yang menggabungkan transkripsi audio Whisper, penyelarasan gelombang suara interaktif, dan perenderan kanvas <code>jassub</code> langsung di peramban.',
+        'Studio takarir <code>.ass</code> berbasis web yang menggabungkan transkripsi audio Whisper, penyelarasan gelombang suara interaktif, dan perenderan kanvas <code>libass</code> langsung di peramban.',
       'products.githubLink': 'Lihat di GitHub →',
       'products.p3.label': 'Buka AegCanvas →',
       'products.p4.tag': 'Aegisub Typeset Otomatis',
@@ -113,7 +113,7 @@
       'products.p3.tag': 'Browser Studio',
       'products.p3.title': 'AegCanvas',
       'products.p3.desc':
-        'Web-based <code>.ass</code> subtitle studio combining Whisper audio transcription, interactive waveform timing, and live <code>jassub</code> canvas rendering directly in the browser.',
+        'Web-based <code>.ass</code> subtitle studio combining Whisper audio transcription, interactive waveform timing, and live <code>libass</code> canvas rendering directly in the browser.',
       'products.githubLink': 'View on GitHub →',
       'products.p3.label': 'Open AegCanvas →',
       'products.p4.tag': 'Aegisub Auto-Typeset',
