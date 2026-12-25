@@ -142,10 +142,16 @@
 
           <article class="card reveal">
             <span class="card-tag" data-i18n="products.p3.tag">Studio Peramban</span>
-            <button type="button" class="card-shot" data-lightbox-src="./assets/aegcanvas-web.webp" data-lightbox-title-key="products.p3.title">
-              <img src="./assets/aegcanvas-web.webp" alt="AegCanvas" loading="lazy" />
-              <span class="card-shot-hint" data-i18n="products.zoomHint">Klik untuk perbesar</span>
-            </button>
+            <div class="card-shot" style="aspect-ratio: 16 / 9; cursor: default; background: #050608;">
+              <video
+                src="./assets/aegcanvas-showcase.mp4"
+                poster="./assets/aegcanvas-web.webp"
+                controls
+                preload="none"
+                playsinline
+                style="width: 100%; height: 100%; object-fit: contain; display: block;"
+              ></video>
+            </div>
             <h3 data-i18n="products.p3.title">AegCanvas</h3>
             <p data-i18n-html="products.p3.desc">
               Studio takarir <code>.ass</code> berbasis web yang menggabungkan transkripsi audio Whisper,
