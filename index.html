@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <header class="navbar">
@@ -62,12 +62,6 @@
           </defs>
 
           <rect width="1440" height="680" fill="url(#heroAmbientGlow)" />
-
-          <!-- Subtle horizontal subtitle-timeline accent lines -->
-          <line x1="0" y1="150" x2="1440" y2="150" class="bg-timeline-line" />
-          <line x1="0" y1="150" x2="1440" y2="150" class="bg-timeline-pulse" />
-          <line x1="0" y1="535" x2="1440" y2="535" class="bg-timeline-line" />
-          <line x1="0" y1="535" x2="1440" y2="535" class="bg-timeline-pulse" style="animation-delay: -4.5s;" />
 
           <!-- Sweeping cubic Bezier curves with animated light pulses -->
           <path d="M -80 510 C 260 470, 520 190, 920 220 C 1180 240, 1320 130, 1520 90" class="bg-curve-base" />
@@ -163,6 +157,137 @@
               </a>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="local-bridge" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="bridge.eyebrow">Zero-Cost Bridge · Lokal + Cloud</div>
+          <h2 class="section-title" data-i18n-html="bridge.title">AegCanvas + Takarir AI = <span class="accent">$0</span> Alur Lokal</h2>
+          <p class="section-desc" data-i18n-html="bridge.desc">
+            Gabungkan studio peramban AegCanvas dengan server lokal Takarir AI (<code>localhost:3456</code>).
+            Gunakan langganan CLI milikmu sendiri (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>gemini</code>) tanpa biaya koin.
+          </p>
+        </div>
+
+        <div class="bridge-toolbar">
+          <div class="bridge-tabs" role="tablist" aria-label="Workflow mode">
+            <button type="button" class="bridge-tab active" data-bridge-mode="translate" role="tab" aria-selected="true" data-i18n="bridge.modeTranslate">Terjemahan Batch</button>
+            <button type="button" class="bridge-tab" data-bridge-mode="typeset" role="tab" aria-selected="false" data-i18n="bridge.modeTypeset">AI Auto-Typeset</button>
+            <button type="button" class="bridge-tab" data-bridge-mode="pipeline" role="tab" aria-selected="false" data-i18n="bridge.modePipeline">Pipeline Penuh</button>
+          </div>
+          <div class="bridge-status">
+            <span class="bridge-dot"></span>
+            <span id="bridgeStatusText" data-i18n="bridge.costBadge">0 KOIN · PAKAI CLI LOKAL</span>
+          </div>
+        </div>
+
+        <div class="flow-board" id="flowBoard">
+          <!-- Animated SVG connection wires -->
+          <svg class="flow-wires" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="wireGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f3e04b" stop-opacity="0.25" />
+                <stop offset="50%" stop-color="#f3e04b" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#f3e04b" stop-opacity="0.25" />
+              </linearGradient>
+              <filter id="packetGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Forward request wires -->
+            <path id="wire-1-2" d="M 215 92 C 250 92, 250 92, 285 92" class="flow-wire-base" />
+            <path d="M 215 92 C 250 92, 250 92, 285 92" class="flow-wire-dash" />
+
+            <path id="wire-2-3" d="M 465 92 C 500 92, 500 92, 535 92" class="flow-wire-base" />
+            <path d="M 465 92 C 500 92, 500 92, 535 92" class="flow-wire-dash" />
+
+            <path id="wire-3-4" d="M 715 92 C 750 92, 750 92, 785 92" class="flow-wire-base" />
+            <path d="M 715 92 C 750 92, 750 92, 785 92" class="flow-wire-dash" />
+
+            <!-- Return loop feedback spline -->
+            <path id="wire-return" d="M 885 152 C 885 206, 115 206, 115 152" class="flow-wire-return" />
+            <path d="M 885 152 C 885 206, 115 206, 115 152" class="flow-wire-return-dash" />
+
+            <!-- Traveling light packets -->
+            <circle r="4" fill="#f3e04b" filter="url(#packetGlow)">
+              <animateMotion dur="1.8s" repeatCount="indefinite" path="M 215 92 C 250 92, 250 92, 285 92" />
+            </circle>
+            <circle r="4" fill="#f3e04b" filter="url(#packetGlow)">
+              <animateMotion dur="1.8s" begin="0.6s" repeatCount="indefinite" path="M 465 92 C 500 92, 500 92, 535 92" />
+            </circle>
+            <circle r="4" fill="#f3e04b" filter="url(#packetGlow)">
+              <animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite" path="M 715 92 C 750 92, 750 92, 785 92" />
+            </circle>
+            <circle r="3.5" fill="#4ade80" filter="url(#packetGlow)">
+              <animateMotion dur="3.6s" begin="0.4s" repeatCount="indefinite" path="M 885 152 C 885 206, 115 206, 115 152" />
+            </circle>
+          </svg>
+
+          <div class="flow-nodes">
+            <button type="button" class="flow-node active" data-node="browser">
+              <div class="flow-node-head">
+                <span class="flow-idx">01</span>
+                <span class="flow-kind">BROWSER</span>
+              </div>
+              <div class="flow-node-title">AegCanvas</div>
+              <div class="flow-node-meta" id="nodeBrowserMeta">aegcanvas.vercel.app</div>
+              <div class="flow-node-chip" id="nodeBrowserChip">POST /api/translate-lines</div>
+            </button>
+
+            <button type="button" class="flow-node" data-node="bridge">
+              <div class="flow-node-head">
+                <span class="flow-idx">02</span>
+                <span class="flow-kind">LOCAL SERVER</span>
+              </div>
+              <div class="flow-node-title">Takarir AI Bridge</div>
+              <div class="flow-node-meta">http://localhost:3456</div>
+              <div class="flow-node-chip">CORS · PNA Enabled</div>
+            </button>
+
+            <button type="button" class="flow-node" data-node="cli">
+              <div class="flow-node-head">
+                <span class="flow-idx">03</span>
+                <span class="flow-kind">YOUR CLI</span>
+              </div>
+              <div class="flow-node-title" id="nodeCliTitle">agy CLI</div>
+              <div class="flow-node-meta" id="nodeCliMeta">Local session · No API billing</div>
+              <div class="flow-cli-pills">
+                <span class="cli-pill active" data-cli="agy">agy</span>
+                <span class="cli-pill" data-cli="claude">claude</span>
+                <span class="cli-pill" data-cli="codex">codex</span>
+                <span class="cli-pill" data-cli="gemini">gemini</span>
+              </div>
+            </button>
+
+            <button type="button" class="flow-node" data-node="result">
+              <div class="flow-node-head">
+                <span class="flow-idx">04</span>
+                <span class="flow-kind">OUTPUT</span>
+              </div>
+              <div class="flow-node-title" id="nodeResultTitle">Grid Updated</div>
+              <div class="flow-node-meta" id="nodeResultMeta">ASS tags &amp; timing intact</div>
+              <div class="flow-node-chip flow-chip-free">$0.00 · 0 Coins</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="bridge-inspector">
+          <div class="bridge-inspector-info">
+            <div class="bridge-inspector-label" id="inspectorLabel">NODE 01 · BROWSER</div>
+            <div class="bridge-inspector-desc" id="inspectorDesc">AegCanvas mengirim batch baris .ass (dengan id, speaker, dan tag override) langsung ke bridge lokalmu.</div>
+          </div>
+          <div class="bridge-terminal">
+            <code id="bridgeCmd">cd takarir-ai &amp;&amp; npm start</code>
+            <button type="button" class="copy-btn" id="bridgeCopyBtn">COPY</button>
+          </div>
         </div>
       </div>
     </section>
@@ -458,6 +583,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=2"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>

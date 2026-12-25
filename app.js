@@ -51,6 +51,13 @@
       'acfeat.f5.desc': 'Jalankan skrip Aegisub .lua seperti colorize.lua lengkap dengan GUI dan pratinjau langsung.',
       'acfeat.f6.title': 'Ekspor .ASS, .SRT & .VTT',
       'acfeat.f6.desc': 'Unduh takarir siap pakai untuk muxing MKV, YouTube, maupun pemutar web.',
+      'bridge.eyebrow': 'Zero-Cost Bridge · Lokal + Cloud',
+      'bridge.title': 'AegCanvas + Takarir AI = <span class="accent">$0</span> Alur Lokal',
+      'bridge.desc': 'Gabungkan studio peramban AegCanvas dengan server lokal Takarir AI (<code>localhost:3456</code>). Gunakan langganan CLI milikmu sendiri (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>gemini</code>) tanpa biaya koin.',
+      'bridge.modeTranslate': 'Terjemahan Batch',
+      'bridge.modeTypeset': 'AI Auto-Typeset',
+      'bridge.modePipeline': 'Pipeline Penuh',
+      'bridge.costBadge': '0 KOIN · PAKAI CLI LOKAL',
       'products.p4.tag': 'Aegisub Typeset Otomatis',
       'products.p4.title': 'Takarir AI: Auto-Typeset',
       'products.p4.desc':
@@ -146,6 +153,13 @@
       'acfeat.f5.desc': 'Run real Aegisub .lua scripts like colorize.lua with full GUI dialogs and live preview.',
       'acfeat.f6.title': 'Export .ASS, .SRT & .VTT',
       'acfeat.f6.desc': 'Download ready-to-use subtitles for MKV muxing, YouTube, and web players.',
+      'bridge.eyebrow': 'Zero-Cost Bridge · Local + Cloud',
+      'bridge.title': 'AegCanvas + Takarir AI = <span class="accent">$0</span> Local Workflow',
+      'bridge.desc': 'Connect the AegCanvas browser studio to your local Takarir AI server (<code>localhost:3456</code>). Run your own CLI subscription (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>gemini</code>) with zero coin cost.',
+      'bridge.modeTranslate': 'Batch Translate',
+      'bridge.modeTypeset': 'AI Auto-Typeset',
+      'bridge.modePipeline': 'Full Pipeline',
+      'bridge.costBadge': '0 COINS · USES LOCAL CLI',
       'products.p4.tag': 'Aegisub Auto-Typeset',
       'products.p4.title': 'Takarir AI: Auto-Typeset',
       'products.p4.desc':
@@ -503,7 +517,7 @@ Dialogue: 0,0:01:18.18,0:01:20.23,Roboto Medium,,0,0,0,,Dia ternyata lebih tidak
   }
 
   function setupRevealAnimations() {
-    const items = document.querySelectorAll('.reveal');
+    const items = document.querySelectorAll('.section > .container, .reveal');
     if (!('IntersectionObserver' in window)) {
       items.forEach((el) => el.classList.add('is-visible'));
       return;
@@ -518,7 +532,7 @@ Dialogue: 0,0:01:18.18,0:01:20.23,Roboto Medium,,0,0,0,,Dia ternyata lebih tidak
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
     );
 
     items.forEach((el) => observer.observe(el));
@@ -622,9 +636,132 @@ Dialogue: 0,0:01:18.18,0:01:20.23,Roboto Medium,,0,0,0,,Dia ternyata lebih tidak
     });
   }
 
+  function setupLocalBridgeFlow() {
+    const board = document.getElementById('flowBoard');
+    if (!board) return;
+
+    const modeTabs = Array.from(document.querySelectorAll('[data-bridge-mode]'));
+    const nodes = Array.from(board.querySelectorAll('[data-node]'));
+    const cliPills = Array.from(board.querySelectorAll('[data-cli]'));
+    const browserChip = document.getElementById('nodeBrowserChip');
+    const cliTitle = document.getElementById('nodeCliTitle');
+    const resultTitle = document.getElementById('nodeResultTitle');
+    const resultMeta = document.getElementById('nodeResultMeta');
+    const inspectorLabel = document.getElementById('inspectorLabel');
+    const inspectorDesc = document.getElementById('inspectorDesc');
+    const bridgeCmd = document.getElementById('bridgeCmd');
+    const copyBtn = document.getElementById('bridgeCopyBtn');
+
+    let currentMode = 'translate';
+    let currentCli = 'agy';
+    let currentNode = 'browser';
+
+    const MODE_DATA = {
+      translate: {
+        endpoint: 'POST /api/translate-lines',
+        resultTitle: 'Grid Updated',
+        resultMeta: 'ASS tags & timing intact',
+        notes: {
+          browser: 'AegCanvas mengirim batch baris .ass (id, speaker, text, dan tag override) langsung ke bridge lokalmu.',
+          bridge: 'server.js menerima request dengan header CORS + Private Network Access (HTTPS -> localhost:3456).',
+          cli: 'Menjalankan CLI lokal dengan konteks lintas-batch 8 baris dan catatan glosarium.',
+          result: 'Baris terjemahan langsung masuk kembali ke tabel AegCanvas dengan 0 koin terpakai.',
+        },
+      },
+      typeset: {
+        endpoint: 'POST /api/typeset',
+        resultTitle: 'Mask + 3D Text',
+        resultMeta: 'Auto Google Font & gradient',
+        notes: {
+          browser: 'Mengirim crop area \\clip (8px padding) + frame penuh untuk konteks pencahayaan ke bridge lokalmu.',
+          bridge: 'Menyimpan crop.png & full.png ke folder sementara lalu menghapusnya otomatis setelah selesai.',
+          cli: 'Meminta model vision CLI membaca teks hanya di dalam crop dan memilih Google Font paling serasi.',
+          result: 'Layer 0 mask + Layer 1 teks perspektif 3D langsung dirender di kanvas AegCanvas (0 koin).',
+        },
+      },
+      pipeline: {
+        endpoint: 'Whisper -> /api/translate-lines',
+        resultTitle: 'Full .ASS Ready',
+        resultMeta: 'Timed + translated in 1 click',
+        notes: {
+          browser: 'FFmpeg.wasm memecah audio 16kHz mono 64k MP3 dengan overlap 10 detik untuk transkripsi Whisper.',
+          bridge: 'Setelah transkrip siap, AegCanvas otomatis meneruskan batch dialog ke Takarir AI di localhost:3456.',
+          cli: 'Menerjemahkan seluruh episode memakai sesi CLI lokal pilihanmu tanpa batas koin API.',
+          result: 'Skrip .ass lengkap (timing + terjemahan) langsung siap dipoles dan diekspor.',
+        },
+      },
+    };
+
+    function renderInspector() {
+      const data = MODE_DATA[currentMode] || MODE_DATA.translate;
+      if (browserChip) browserChip.textContent = data.endpoint;
+      if (cliTitle) cliTitle.textContent = `${currentCli} CLI`;
+      if (resultTitle) resultTitle.textContent = data.resultTitle;
+      if (resultMeta) resultMeta.textContent = data.resultMeta;
+      if (inspectorLabel) {
+        const labels = {
+          browser: 'NODE 01 · BROWSER',
+          bridge: 'NODE 02 · LOCAL SERVER',
+          cli: `NODE 03 · ${currentCli.toUpperCase()} CLI`,
+          result: 'NODE 04 · $0.00 OUTPUT',
+        };
+        inspectorLabel.textContent = labels[currentNode] || labels.browser;
+      }
+      if (inspectorDesc) inspectorDesc.textContent = data.notes[currentNode] || data.notes.browser;
+      if (bridgeCmd) {
+        bridgeCmd.textContent = `cd takarir-ai && npm start   # provider: ${currentCli}`;
+      }
+    }
+
+    modeTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        currentMode = tab.getAttribute('data-bridge-mode') || 'translate';
+        modeTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        renderInspector();
+      });
+    });
+
+    nodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        currentNode = node.getAttribute('data-node') || 'browser';
+        nodes.forEach((n) => n.classList.toggle('active', n === node));
+        renderInspector();
+      });
+    });
+
+    cliPills.forEach((pill) => {
+      pill.addEventListener('click', (e) => {
+        e.stopPropagation();
+        currentCli = pill.getAttribute('data-cli') || 'agy';
+        currentNode = 'cli';
+        cliPills.forEach((p) => p.classList.toggle('active', p === pill));
+        nodes.forEach((n) => n.classList.toggle('active', n.getAttribute('data-node') === 'cli'));
+        renderInspector();
+      });
+    });
+
+    if (copyBtn && bridgeCmd) {
+      copyBtn.addEventListener('click', () => {
+        const cmd = 'cd takarir-ai && npm start';
+        navigator.clipboard?.writeText(cmd).then(() => {
+          const prev = copyBtn.textContent;
+          copyBtn.textContent = 'COPIED';
+          setTimeout(() => { copyBtn.textContent = prev || 'COPY'; }, 1400);
+        });
+      });
+    }
+
+    renderInspector();
+  }
+
   setupHeroTabs();
   setupDemoSection();
   setupTypesetShowcase();
+  setupLocalBridgeFlow();
   setupLanguageToggle();
   setupMobileMenu();
   setupRevealAnimations();
